@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Traffic Flow PDE Simulator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Traffic Flow PDE Simulator</h1>
+      <p class="subtitle">
+        Based on the Lighthill-Whitham-Richards (LWR) Model
+      </p>
+
+      <div class="controls">
+        <div class="control-group">
+          <label>
+            Initial Density (ρ₀): <span id="densityValue">0.3</span>
+            <input
+              type="range"
+              id="density"
+              min="0.1"
+              max="0.9"
+              step="0.05"
+              value="0.3"
+            />
+          </label>
+        </div>
+
+        <div class="control-group">
+          <label>
+            Max Speed (vₘₐₓ): <span id="maxSpeedValue">100</span> km/h
+            <input
+              type="range"
+              id="maxSpeed"
+              min="50"
+              max="150"
+              step="10"
+              value="100"
+            />
+          </label>
+        </div>
+
+        <div class="button-group">
+          <button id="startBtn">Start Simulation</button>
+          <button id="pauseBtn">Pause</button>
+          <button id="resetBtn">Reset</button>
+        </div>
+      </div>
+
+      <div class="canvas-container">
+        <canvas id="trafficCanvas"></canvas>
+      </div>
+
+      <div class="info">
+        <div class="info-item">
+          <strong>Time:</strong> <span id="timeDisplay">0.00</span> hours
+        </div>
+        <div class="info-item">
+          <strong>Avg Flow:</strong> <span id="flowDisplay">0</span> cars/hour
+        </div>
+        <div class="info-item">
+          <strong>Avg Speed:</strong> <span id="speedDisplay">0</span> km/h
+        </div>
+      </div>
+
+      <div class="legend">
+        <h3>Density Legend</h3>
+        <div class="legend-bar"></div>
+        <div class="legend-labels">
+          <span>Low (Free Flow)</span>
+          <span>High (Congested)</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
